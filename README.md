@@ -1,7 +1,6 @@
 # Multi-Agent Workflow Documentation
 ## Multi-SLM Collaborative Intelligence – Healthcare Assistant
 
-**Project Group:** Group 10  
 **Documentation Contributor:** Vedanti Tayade
 
 ---
@@ -314,22 +313,6 @@ If potential emergency symptoms are identified, the system should prioritize urg
 - The system should not independently prescribe medication.
 - Uncertain or unsafe outputs must not be presented as confirmed diagnoses.
 - Clinician review should remain available for unresolved cases.
-
-## 9. Current Implementation and Proposed Improvements
-
-| Feature | Current Status |
-|---|---|
-| Coordinator routing | Implemented |
-| Diagnosis Agent | Implemented |
-| Report Analysis Agent | Implemented |
-| Treatment Support Agent | Implemented |
-| Basic response verification | Implemented |
-| Parallel specialist execution | Proposed |
-| Standard JSON communication | Proposed |
-| Failure Recovery Agent | Proposed architecture |
-| Alternate SLM retry | Proposed |
-| RAG-based verification | Proposed |
-| Consensus and confidence fusion | Proposed |
 
 ## 10. Conclusion
 
