@@ -1,0 +1,83 @@
+
+{
+  "schema_version": "1.0",
+  "request_id": "REQ-EXAMPLE-001",
+  "patient_id": "PATIENT-PSEUDONYM-001",
+  "messages": [
+    {
+      "agent": "diagnosis",
+      "task": "analyze_symptoms",
+      "input": {
+        "symptoms": ["fever", "headache", "weakness"],
+        "duration": "3 days",
+        "age": 25
+      },
+      "output": {
+        "possible_conditions": ["Possible viral infection"],
+        "red_flags": []
+      },
+      "confidence": null,
+      "status": "completed",
+      "uncertain": true,
+      "error": null
+    },
+    {
+      "agent": "report_analysis",
+      "task": "analyze_medical_report",
+      "input": {
+        "report_text": "Example extracted medical report text"
+      },
+      "output": {
+        "findings": [],
+        "abnormal_values": [],
+        "missing_information": []
+      },
+      "confidence": null,
+      "status": "completed",
+      "uncertain": false,
+      "error": null
+    },
+    {
+      "agent": "treatment_support",
+      "task": "provide_general_health_guidance",
+      "input": {
+        "symptoms": ["fever", "headache", "weakness"],
+        "relevant_findings": []
+      },
+      "output": {
+        "general_guidance": [
+          "Maintain adequate hydration",
+          "Get sufficient rest"
+        ],
+        "precautions": [
+          "Seek medical assessment if symptoms worsen"
+        ]
+      },
+      "confidence": null,
+      "status": "completed",
+      "uncertain": false,
+      "error": null
+    },
+    {
+      "agent": "verification",
+      "task": "verify_agent_responses",
+      "input": {
+        "original_request_id": "REQ-EXAMPLE-001",
+        "agent_outputs": [
+          "diagnosis output",
+          "report_analysis output",
+          "treatment_support output"
+        ]
+      },
+      "output": {
+        "verification_status": "needs_review",
+        "issues": [],
+        "recommendation": "Review the response and advise clinician consultation where appropriate"
+      },
+      "confidence": null,
+      "status": "needs_review",
+      "uncertain": true,
+      "error": null
+    }
+  ]
+}
