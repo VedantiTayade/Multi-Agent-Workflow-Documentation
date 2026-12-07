@@ -168,27 +168,7 @@ The system should:
 
 Confidence scores must be validated and should not be treated as guaranteed medical probabilities.
 
----
-
-## 3. Existing System Workflow
-
-The current implementation follows a request-based routing approach.
-
-1. Patient submits a request.
-2. Coordinator receives the request type and input.
-3. Coordinator selects one specialist agent.
-4. The selected agent generates a response.
-5. Verification Agent checks the response.
-6. Coordinator returns the result.
-
-Supported request types in the current Coordinator:
-- symptoms
-- report
-- treatment
-
-The current Coordinator does not yet execute all specialist agents in parallel.
-
-## 4. Proposed End-to-End Workflow
+## 3. Proposed End-to-End Workflow
 
 The proposed workflow is:
 
@@ -204,7 +184,7 @@ The proposed workflow is:
 10. Verified outputs are combined.
 11. The final response is returned to the patient with appropriate uncertainty information.
 
-## 5. Agent Communication Protocol
+## 4. Agent Communication Protocol
 
 All agents should follow a common communication structure.
 
@@ -254,7 +234,7 @@ Each message should contain:
 
 The confidence field should remain null when a meaningful confidence estimate is unavailable.
 
-## 6. Input and Output Summary
+## 5. Input and Output Summary
 
 | Component | Input | Output |
 |---|---|---|
@@ -265,11 +245,11 @@ The confidence field should remain null when a meaningful confidence estimate is
 | Verification Agent | Original input and agent responses | Verification decision and issues |
 | Failure Recovery Agent | Failed or uncertain outputs | Retry or escalation result |
 
-## 7. Error and Uncertainty Handling
+## 6. Error and Uncertainty Handling
 
 The system should handle the following situations:
 
-### 7.1 Agent Failure
+### 6.1 Agent Failure
 
 If an agent fails:
 - Record the error.
@@ -277,7 +257,7 @@ If an agent fails:
 - If the retry fails, mark the agent as unavailable.
 - Route the unresolved task for clinician review where necessary.
 
-### 7.2 Uncertain Response
+### 6.2 Uncertain Response
 
 If an agent cannot generate a reliable answer:
 - Mark the response as uncertain.
@@ -285,7 +265,7 @@ If an agent cannot generate a reliable answer:
 - Request additional patient information if needed.
 - Escalate unresolved cases for professional review.
 
-### 7.3 Conflicting Responses
+### 6.3 Conflicting Responses
 
 If two agents produce conflicting information:
 - Send both outputs to the Verification Agent.
@@ -293,18 +273,18 @@ If two agents produce conflicting information:
 - Request further verification or recovery.
 - Avoid presenting an unsupported conclusion as certain.
 
-### 7.4 Verification Failure
+### 6.4 Verification Failure
 
 If the Verification Agent rejects a response:
 - Do not automatically approve the response.
 - Request correction or additional verification.
 - Escalate unresolved safety concerns.
 
-### 7.5 Emergency Warning Signs
+### 6.5 Emergency Warning Signs
 
 If potential emergency symptoms are identified, the system should prioritize urgent medical assessment rather than waiting for normal agent processing.
 
-## 8. Safety and Privacy Considerations
+## 7. Safety and Privacy Considerations
 
 - Patient information should be handled securely.
 - Patient identifiers should be minimized or pseudonymized.
@@ -314,7 +294,7 @@ If potential emergency symptoms are identified, the system should prioritize urg
 - Uncertain or unsafe outputs must not be presented as confirmed diagnoses.
 - Clinician review should remain available for unresolved cases.
 
-## 10. Conclusion
+## 8. Conclusion
 
 The Multi-SLM Healthcare Assistant uses specialized agents to divide healthcare-related tasks into smaller responsibilities.
 
